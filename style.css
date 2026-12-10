@@ -179,3 +179,31 @@ header h1 {
     flex: 1;
   }
 }
+.category-badge {
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: bold;
+    margin: 5px;
+}
+
+.category-work {
+    background: #dbeafe;
+    color: #1d4ed8;
+}
+
+.category-study {
+    background: #ede9fe;
+    color: #6d28d9;
+}
+
+.category-personal {
+    background: #fce7f3;
+    color: #be185d;
+}
+
+.category-other {
+    background: #dcfce7;
+    color: #15803d;
+}
