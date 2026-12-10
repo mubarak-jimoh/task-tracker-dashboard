@@ -123,7 +123,7 @@ function toggle(task) {
 
 // Remove a task
 function removeTask(task) {
-  tasks = tasks.filter(t => t !== task);
+  tasks = tasks.filter(t => t === task);
   save();
   render();
 }
