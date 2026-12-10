@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="en">
 <head>
@@ -14,7 +15,27 @@
 
   <main>
     <section id="new-task">
-      <input id="task-input" type="text" placeholder="Enter a new task..." aria-label="New task">
+      <input
+        id="task-input"
+        type="text"
+        placeholder="Enter a new task..."
+        aria-label="New task"
+      >
+
+      <!-- US-01: Task Priority -->
+      <select id="priority-input" aria-label="Task priority">
+        <option value="Low">Low</option>
+        <option value="Medium" selected>Medium</option>
+        <option value="High">High</option>
+      </select>
+
+      <!-- US-02: Task Deadline -->
+      <input
+        id="deadline-input"
+        type="date"
+        aria-label="Task deadline"
+      >
+
       <button id="add-btn">Add</button>
     </section>
 
@@ -29,7 +50,7 @@
       <button class="filter-btn" data-filter="completed" aria-pressed="false">Completed</button>
       <button id="clear-completed" hidden>Clear completed</button>
     </section>
-//sirine sirine 
+
     <ul id="task-list"></ul>
     <p id="empty-message" hidden></p>
   </main>

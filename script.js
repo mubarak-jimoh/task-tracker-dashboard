@@ -6,7 +6,7 @@ const completeElement = document.getElementById("completed");
 const filterButtons = document.querySelectorAll(".filter-btn");
 const clearBtn = document.getElementById("clear-completed");
 const emptyMessage = document.getElementById("empty-message");
-
+const deadlineInput = document.getElementById("deadline-input");
 let tasks = JSON.parse(localStorage.getItem("tasks")) || [];
 
 // Which tasks are shown: "all", "active" or "completed"
@@ -41,40 +41,77 @@ function render() {
     const li = document.createElement("li");
     li.className = "task" + (task.completed ? " completed" : "");
 
-    // textContent keeps task text as plain text, so typed HTML is never run
+    // Task title
     const text = document.createElement("span");
     text.className = "task-text";
     text.textContent = task.text;
     text.addEventListener("click", () => toggle(task));
 
+    // Task deadline
+    const deadlineText = document.createElement("span");
+    deadlineText.className = "task-deadline";
+
+    if (task.deadline) {
+      deadlineText.textContent = "Due: " + task.deadline;
+
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
+
+      const deadlineDate = new Date(task.deadline + "T00:00:00");
+
+      if (deadlineDate < today && !task.completed) {
+        deadlineText.classList.add("overdue");
+        deadlineText.textContent += " (Overdue)";
+      }
+    } else {
+      deadlineText.textContent = "No deadline";
+    }
+
+    // Edit button
     const editBtn = document.createElement("button");
     editBtn.className = "edit-btn";
     editBtn.textContent = "Edit";
     editBtn.addEventListener("click", () => startEdit(task, li, text));
 
+    // Delete button
     const deleteBtn = document.createElement("button");
     deleteBtn.className = "delete-btn";
     deleteBtn.textContent = "Delete";
     deleteBtn.addEventListener("click", () => removeTask(task));
 
-    li.append(text, editBtn, deleteBtn);
+    li.append(text, deadlineText, editBtn, deleteBtn);
     list.appendChild(li);
   });
 
   emptyMessage.hidden = visible.length > 0;
+
   emptyMessage.textContent =
-    tasks.length === 0 ? "No tasks yet. Add your first one above." : "No tasks match this filter.";
+    tasks.length === 0
+      ? "No tasks yet. Add your first one above."
+      : "No tasks match this filter.";
+
   updateStats();
 }
 
 // Add a new task
 function addTask() {
-  const text = input.value.trim();
-  if (!text) return;
-  tasks.push({ text, completed: false });
-  input.value = "";
-  save();
-  render();
+  const priority = priorityInput.value;
+const deadline = deadlineInput.value;
+
+tasks.push({
+  text: text,
+  completed: false,
+  priority: priority,
+  deadline: deadline
+});
+
+input.value = "";
+priorityInput.value = "Medium";
+deadlineInput.value = "";
+
+save();
+render();
+input.focus();
 }
 
 // Toggle completed status
