@@ -1,10 +1,12 @@
 body {
   font-family: Arial, sans-serif;
-  background: #f5f7fa;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  background-attachment: fixed;
+  min-height: 100vh;
   padding: 20px;
   margin: 0;
+  box-sizing: border-box;
 }
-
 header h1 {
   text-align: center;
   margin-bottom: 30px;
@@ -147,4 +149,35 @@ header h1 {
   color: #666;
   margin-top: 20px;
 }
+/* Deadline input */
+#deadline-input {
+  padding: 10px;
+  border: 1px solid #aaa;
+  border-radius: 6px;
+  font-size: 14px;
+  background: white;
+  cursor: pointer;
+}
 
+/* Deadline displayed in task */
+.task-deadline {
+  font-size: 13px;
+  color: #555;
+  white-space: nowrap;
+}
+
+.task-deadline.overdue {
+  color: #dc3545;
+  font-weight: bold;
+}
+
+@media (max-width: 600px) {
+  #new-task {
+    flex-wrap: wrap;
+  }
+
+  #deadline-input,
+  #priority-input {
+    flex: 1;
+  }
+}
