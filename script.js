@@ -1,3 +1,4 @@
+
 const input = document.getElementById("task-input");
 const addBtn = document.getElementById("add-btn");
 const list = document.getElementById("task-list");
@@ -7,7 +8,9 @@ const filterButtons = document.querySelectorAll(".filter-btn");
 const clearBtn = document.getElementById("clear-completed");
 const emptyMessage = document.getElementById("empty-message");
 
-let tasks = JSON.parse(localStorage.getItem("tasks")) || [];
+// Start with an empty task list
+let tasks = [];
+localStorage.removeItem("tasks");
 
 // Which tasks are shown: "all", "active" or "completed"
 let filter = "all";
@@ -41,7 +44,6 @@ function render() {
     const li = document.createElement("li");
     li.className = "task" + (task.completed ? " completed" : "");
 
-    // textContent keeps task text as plain text, so typed HTML is never run
     const text = document.createElement("span");
     text.className = "task-text";
     text.textContent = task.text;
@@ -63,7 +65,10 @@ function render() {
 
   emptyMessage.hidden = visible.length > 0;
   emptyMessage.textContent =
-    tasks.length === 0 ? "No tasks yet. Add your first one above." : "No tasks match this filter.";
+    tasks.length === 0
+      ? "No tasks yet. Add your first one above."
+      : "No tasks match this filter.";
+
   updateStats();
 }
 
@@ -71,6 +76,7 @@ function render() {
 function addTask() {
   const text = input.value.trim();
   if (!text) return;
+
   tasks.push({ text, completed: false });
   input.value = "";
   save();
@@ -91,29 +97,30 @@ function removeTask(task) {
   render();
 }
 
-// Swap the task text for an input so it can be edited in place.
-// Enter or clicking away saves, Escape cancels.
+// Edit a task
 function startEdit(task, li, text) {
   const editInput = document.createElement("input");
   editInput.type = "text";
   editInput.className = "edit-input";
   editInput.value = task.text;
   editInput.setAttribute("aria-label", "Edit task");
+
   li.replaceChild(editInput, text);
   editInput.focus();
 
   let finished = false;
 
-  // Runs once, whichever happens first: Enter, Escape or clicking away
   function finish(saveChange) {
     if (finished) return;
     finished = true;
+
     const newText = editInput.value.trim();
-    // An empty edit keeps the old text instead of saving a blank task
+
     if (saveChange && newText) {
       task.text = newText;
       save();
     }
+
     render();
   }
 
@@ -132,21 +139,29 @@ function clearCompleted() {
   render();
 }
 
+// Filter tasks
 filterButtons.forEach((button) => {
   button.addEventListener("click", () => {
     filter = button.dataset.filter;
-    filterButtons.forEach((b) => b.classList.toggle("active", b === button));
-    filterButtons.forEach((b) => b.setAttribute("aria-pressed", b === button));
+
+    filterButtons.forEach((b) => {
+      const isActive = b === button;
+      b.classList.toggle("active", isActive);
+      b.setAttribute("aria-pressed", String(isActive));
+    });
+
     render();
   });
 });
 
+// Event listeners
 addBtn.addEventListener("click", addTask);
 clearBtn.addEventListener("click", clearCompleted);
 
-// Pressing Enter in the input adds the task too
+// Press Enter to add a task
 input.addEventListener("keydown", (e) => {
   if (e.key === "Enter") addTask();
 });
 
+// Initial display
 render();
